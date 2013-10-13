@@ -21,4 +21,5 @@ auto func = [outer, &outer2](int arg1, void* arg2) -> void {
 - `const_cast<t>(v)`: remove `const` from `const t v`
 - `dynamic_cast<t>(v)`: object down cast (runtime cast)
 - `static_cast<t>(v)`: C down cast (compile time cast). o = static_cast<t>(v) => t o = v
+    - from `void*` to other pointers, use `static_cast`
 - `reinterpret_cast<t>(v)`: force cast as data fragment
