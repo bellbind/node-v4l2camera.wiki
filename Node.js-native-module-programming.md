@@ -37,9 +37,10 @@
 
 `n` of `SetInternalFieldCount(n)` is field count of `ObjectWrap` or count of use `SetInernalField(i, v)`
 
-# Watching fd by `uv_poll`
+# Watching fd by `uv_poll` pattern
 
 ```c++
+  // prepare data struct for holding objects used in callback process
   struct CallbackData {
     Persistent<Object> thisObj;
     Persistent<Function> callback;
@@ -63,21 +64,21 @@
   }
   
   Handle<Value> method(const Arguments& args) {
-    v8::HandleScope scope;
-    // prepare callback data
+    HandleScope scope;
+    // prepare data used in the uv callback (after polled)
     auto data = new CallbackData;
     auto thisObj = args.This();
-    data->thisObj = v8::Persistent<v8::Object>::New(thisObj);
-    data->callback = 
-      v8::Persistent<v8::Function>::New(args[0].As<v8::Function>());
+    data->thisObj = Persistent<Object>::New(thisObj);
+    data->callback = Persistent<Function>::New(args[0].As<Function>());
     
-    int fd = ...;
+    int fd = acquireFd(thisObj); // get fd from Object
 
     // poll fd
     uv_poll_t* handle = new uv_poll_t;
     handle->data = data;
     uv_poll_init(uv_default_loop(), handle, fd);
     uv_poll_start(handle, UV_READABLE, callbackByUv); // set callback
+
     return v8::Undefined();
   }
 ```
