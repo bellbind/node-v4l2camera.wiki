@@ -28,5 +28,58 @@
 - `uint32_t` => `Integer`: `Integer::NewFromUnsigned(i)`
 - `Integer` => `uint32_t`: `v->Uint32Value()`
 
+# Keep Handle of C object in v8 Object
+
+```c++
+    auto clazz = v8::FunctionTemplate::New(New);
+    clazz->InstanceTemplate()->SetInternalFieldCount(1);
+```
+
+`n` of `SetInternalFieldCount(n)` is field count of `ObjectWrap` or count of use `SetInernalField(i, v)`
+
+# Watching fd by `uv_poll`
+
+```c++
+  struct CallbackData {
+    Persistent<Object> thisObj;
+    Persistent<Function> callback;
+  };
+  
+  void callbackByUv(uv_poll_t* handle, int status, int events) {
+    HandleScope scope;
+    auto data = static_cast<CallbackData*>(handle->data); // get user data
+    uv_poll_stop(handle); // stop poll
+    // handle should delete in close callback (after closed)
+    // DON'T delete in uv callback!!
+    uv_close(reinterpret_cast<uv_handle_t*>(handle), 
+             [](uv_handle_t* handle) -> void {delete handle;}); 
+
+    callbackCall(data); //e.g. do action for fd, then call callback by action result
+    
+    // destroy callback data
+    data->thisObj.Dispose();
+    data->callback.Dispose();
+    delete data;
+  }
+  
+  Handle<Value> method(const Arguments& args) {
+    v8::HandleScope scope;
+    // prepare callback data
+    auto data = new CallbackData;
+    auto thisObj = args.This();
+    data->thisObj = v8::Persistent<v8::Object>::New(thisObj);
+    data->callback = 
+      v8::Persistent<v8::Function>::New(args[0].As<v8::Function>());
+    
+    int fd = ...;
+
+    uv_poll_t* handle = new uv_poll_t;
+    handle->data = data;
+    uv_poll_init(uv_default_loop(), handle, fd);
+    uv_poll_start(handle, UV_READABLE, callbackByUv); // set callback
+    return v8::Undefined();
+  }
+```
+
 
 
