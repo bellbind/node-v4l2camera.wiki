@@ -16,8 +16,9 @@ auto func = [outer, &outer2](int arg1, void* arg2) -> void {
 // type of  func is "void (*func)(int, void*)"
 ```
 
-# 3 type cast
+# 4 type cast
 
 - `const_cast<t>(v)`: remove `const` from `const t v`
-- `static_cast<t>(v)`: down cast
+- `dynamic_cast<t>(v)`: object down cast
+- `static_cast<t>(v)`: C type down cast
 - `reinterpret_cast<t>(v)`: force cast as data fragment
