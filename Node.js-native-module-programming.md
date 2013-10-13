@@ -73,6 +73,7 @@
     
     int fd = ...;
 
+    // poll fd
     uv_poll_t* handle = new uv_poll_t;
     handle->data = data;
     uv_poll_init(uv_default_loop(), handle, fd);
