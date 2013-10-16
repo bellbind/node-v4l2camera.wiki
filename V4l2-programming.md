@@ -72,7 +72,7 @@ for looping this process as:
     - [2s] setup
         - [3s] start
             - [4] capture
-        - [3e] close
+        - [3e] stop
     - [2e] release
 - [1e] close
 
