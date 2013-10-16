@@ -36,12 +36,12 @@ For building bitmap from a frame, it also required width and height information.
 
 YUYV is known as YUV422. 
 
-YUV is a color model.
+YUV is a color model used analog video devices and cables known as YCbCr.
 
 Y represents luminance value of the picture.
 Only using Y values become a monochrome picture.
 
-U and V represents 2-dimensional colors.
+U and V represents 2-dimensional colors (blue and red).
 [U, V] becomes as:
 
 - [-1.0, +1.0]: red
