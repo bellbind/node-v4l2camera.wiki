@@ -3,7 +3,7 @@
 Video4Linux2 (V4L2) is a Linux kernel API for streaming video/audio devices.
 
 For accessing devices, program codes only use `ioctl()` and `mmap()` 
-which params are the structs and the constants defined in `linux/videodev2.h` (and related headers).
+which params are the structs and the constants defined in `linux/videodev2.h` (and included headers).
 
 For example, to get a captured frame is like:
 
