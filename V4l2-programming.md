@@ -34,6 +34,22 @@ YUYV represents each horizontal two pixels to 4-byte as `[Y0, U, Y1, V, ...]`.
 Note: Pixel formats are not included info of width and height.
 For building bitmap from a frame, it also required width and height information.
 
+YUYV is known as YUV422. 
+
+YUV is a color model.
+
+Y represents brightness value of the picture.
+Only using Y values become a monochrome picture.
+
+U and V represents 2-dimensional colors.
+[U, V] becomes as:
+
+- [-1.0, +1.0]: red
+- [+1.0, -1.0]: blue
+- [-1.0, -1.0]: green
+- [+1.0, +1.0]: purple
+
+
 # Basic `ioctl()` flow for capturing
 
 - [1s] `open` a device file
