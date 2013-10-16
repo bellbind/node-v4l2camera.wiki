@@ -28,8 +28,8 @@ The UVC driver supports YUYV formats for frame pixels at least.
 
 YUYV represents each horizontal two pixels to 4-byte as `[Y0, U, Y1, V, ...]`.
 
-- The left pixel RGB calculated by Y0, U, V
-- The Right pixel RGB calculated by Y1, U, V
+- The left side pixel RGB calculated by Y0, U, V
+- The right side pixel RGB calculated by Y1, U, V
 
 Note: Pixel formats are not included info of width and height.
 For building bitmap from a frame, it also required width and height information.
