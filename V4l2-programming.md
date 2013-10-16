@@ -36,32 +36,44 @@ For building bitmap from a frame, it also required width and height information.
 
 # Basic `ioctl()` flow for capturing
 
-- `open` a device file
-- check the device is capturing type
+- [1s] `open` a device file
+- [2s] check the device is capturing type
     - `VIDIOC_QUERYCAP`
     - `VIDIOC_CROPCAP`, `VIDIOC_S_CAP`
-- set capture settings
+- [2s] set capture settings
     - `VIDIOC_S_FMT`: format and width/height
     - `VIDIOC_S_PARM`: capture interval
-- prepare buffer on mmap
+- [2s] prepare buffer on mmap
     - `VIDIOC_REQBUF` (count > 2): prepare memories of frame count that required more than 2
     - loop of prepared count
         - `VIDIOC_QUERYBUF`: acquire info for mmap of each frame
         - `mmap`: share captured buffer with device and user program
-- start capturing
+- [3s] start capturing
     - loop for mmap list 
         - `VIDIOC_QBUF`: enqueue a mmap frame memory, then the memory is used for storing captured frame pixels
     - `VIDIOC_STREAMON`: start capturing to enqueued memories
-- loop of capturing each frame
+- [4] loop of capturing each frame
     - get captured frame pixel data
         - `poll` or `select` the device
         - `VIDIOC_DQBUF`: dequeue current captured memory and acquire index of mmap list
         - copy the mmap memory to user memory
         - `VIDIOC_QBUF`: enqueue dequeued mmap memory
-- stop capturing
+- [3e] stop capturing
     - `VIDIOC_STREAMOFF`: stop capturing
-- release buffers
+- [2e] release buffers
     - `munmap`: release mmap memories
     - `VIDIOC_REQBUF` (count = 0): release device memory by preparing memories of frame count as "0" (IMPORTANT)
-- `close` the device
+- [1e] `close` the device
+
+
+for looping this process as:
+
+- [1s] open
+    - [2s] setup
+        - [3s] start
+            - [4] capture
+        - [3e] close
+    - [2e] release
+- [1e] close
+
 
