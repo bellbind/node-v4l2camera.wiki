@@ -38,7 +38,7 @@ YUYV is known as YUV422.
 
 YUV is a color model.
 
-Y represents brightness value of the picture.
+Y represents luminance value of the picture.
 Only using Y values become a monochrome picture.
 
 U and V represents 2-dimensional colors.
