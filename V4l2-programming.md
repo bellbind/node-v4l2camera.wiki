@@ -71,7 +71,7 @@ for looping this process as:
 - [1s] open
     - [2s] setup
         - [3s] start
-            - [4] capture
+            - [4] copy frame
         - [3e] stop
     - [2e] release
 - [1e] close
