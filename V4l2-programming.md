@@ -34,7 +34,7 @@ YUYV represents each horizontal two pixels to 4-byte as `[Y0, U, Y1, V, ...]`.
 Note: Pixel formats are not included info of width and height.
 For building bitmap from a frame, it also required width and height information.
 
-# Basic ioctl flow for capturing
+# Basic `ioctl()` flow for capturing
 
 - `open` a device file
 - check the device is capturing type
@@ -60,6 +60,7 @@ For building bitmap from a frame, it also required width and height information.
         - `VIDIOC_QBUF`: enqueue dequeued mmap memory
 - stop capturing
     - `VIDIOC_STREAMOFF`: stop capturing
+- release buffers
     - `munmap`: release mmap memories
     - `VIDIOC_REQBUF` (count = 0): release device memory by preparing memories of frame count as "0" (IMPORTANT)
 - `close` the device
