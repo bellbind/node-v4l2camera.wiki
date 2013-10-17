@@ -1,10 +1,10 @@
-# `auto` variable
+# `auto` variable and numeric types
 
 Almost all declared statement can use only `auto name = ...`.
 
-- `auto i = 0;`: type of `i` is signed int. warning occurred comparing to unsigned
+- `auto i = 0;`: The type of `i` is `signed int`. Warning occurred when comparing to `unsigned` variables
 
-# anonymous function
+# Anonymous function (function literal) syntax
 
 ```c++
 int outer1 = ...;
@@ -15,6 +15,23 @@ auto func = [outer, &outer2](int arg1, void* arg2) -> void {
 };
 // type of  func is "void (*func)(int, void*)"
 ```
+
+It can use this type of function declaration at named functions. e.g.
+
+```c++
+auto func(int, void*) -> void;
+
+auto func(int arg1, void* arg2) -> void {
+}
+
+int main()
+{
+  func(0, nullptr);
+  return 0;
+}
+```
+
+But this type notation cannot be used at statements of variable and `typedef`.
 
 # 4 type cast
 
