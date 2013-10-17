@@ -41,7 +41,7 @@ But this type notation cannot be used at statements of variable and `typedef`.
 
 - `const_cast<t>(v)`: remove `const` from `const t v`
 - `dynamic_cast<t>(v)`: object down cast (runtime cast)
-- `static_cast<t>(v)`: C down cast (compile time cast). `o = static_cast<t>(v)` => `t o = v`
+- `static_cast<t>(v)`: C down cast (compile time cast). when `o = static_cast<t>(v)`, `t o = v` is valid in C.
     - from `void*` to other pointers, use `static_cast`
 - `reinterpret_cast<t>(v)`: force cast as a memory fragment
 
