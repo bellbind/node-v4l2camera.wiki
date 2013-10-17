@@ -4,7 +4,7 @@ Almost all declared statement can use only `auto name = ...`.
 
 - `auto i = 0;`: The type of `i` is `signed int`. Warning occurred when comparing to `unsigned` variables
 
-# Anonymous function (function literal) syntax
+# Anonymous function (lambda function) syntax
 
 ```c++
 int outer1 = ...;
