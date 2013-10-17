@@ -24,14 +24,18 @@ auto func(int, void*) -> void;
 auto func(int arg1, void* arg2) -> void {
 }
 
+using func_t = void (*)(int, void*);
+
 int main()
 {
-  func(0, nullptr);
+  func_t f = func;
+  f(0, nullptr);
   return 0;
 }
 ```
 
 But this type notation cannot be used at statements of variable and `typedef`.
+(`using` is available instead of function `typedef`)
 
 # 4 type cast
 
