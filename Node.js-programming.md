@@ -24,4 +24,13 @@ var WrapperCtor = function Ctor() {
 };
 ```
 
+note: wrap constructor with explicit arguments
+
+```js
+var WrappedCtor = function Ctor(arg1, arg2) {
+    var ctor = RawCtor.bind(null, arg1, arg2);
+    return new ctor;
+};
+```
+
 
