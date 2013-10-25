@@ -3,6 +3,7 @@
 - Application codes should be removed any node.js and v8 related definitions.
     - it can use another languages for application code. e.g. C, Objective-C
 - Node.js plug codes are almost for convert arguments and result.
+- Use namespace `node` and `v8` explicitly without `using namespace` as a glue code
 
 # About v8 Handles
 
