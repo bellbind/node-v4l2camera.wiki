@@ -3,10 +3,10 @@
 As as module exports, to provide a wrapped JS function to call the constructor with `new`. e.g.
 
 ```js
-var native = require("build/Release/mynativemod");
+var nativemod = require("build/Release/mynativemod");
 
 exports.Ctor = function () {
-   return new native.Ctor();
+   return new nativemod.Ctor();
 };
 ```
 
