@@ -33,4 +33,4 @@ var WrappedCtor = function Ctor(arg1, arg2) {
 };
 ```
 
-
+Generic version is switched `bind` call with `apply` and `arguments`.
