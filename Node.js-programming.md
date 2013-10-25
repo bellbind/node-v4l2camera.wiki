@@ -19,7 +19,7 @@ For wrapping constructors, combine with ECMAScript5 `bind` as:
 ```js
 var WrapperCtor = function Ctor() {
     var args = [null].concat([].slice.call(arguments));
-    var ctor = RawCtor.bind.apply(raw.Camera, args);
+    var ctor = RawCtor.bind.apply(RawCtor, args);
     return new ctor;
 };
 ```
