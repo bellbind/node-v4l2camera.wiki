@@ -3,6 +3,7 @@
 Almost all declared statement can use only `auto name = ...`.
 
 - `auto i = 0;`: The type of `i` is `signed int`. Warning occurred when comparing to `unsigned` variables
+    - `auto i = 0u;`: `i` as `unsigned int` 
 
 # Anonymous function (lambda function) syntax
 
