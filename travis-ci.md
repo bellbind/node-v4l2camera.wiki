@@ -2,6 +2,8 @@
 
 ## Note for travis-ci environment
 
+(this is outdated info)
+
 - linux 2.6 kernel: old videodev2.h header file, no INTEGER_MENU related definitions
 - gcc-4.6: no -std=c11 support
 
