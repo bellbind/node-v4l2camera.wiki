@@ -1,3 +1,5 @@
+(The document is deprecated)
+
 # Separate application algorithm codes and Node.js plug codes
 
 - Application codes should be removed any node.js and v8 related definitions.
