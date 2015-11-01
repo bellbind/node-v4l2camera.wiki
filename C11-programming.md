@@ -19,7 +19,7 @@ Foo* foo = malloc(sizeof (Foo));
 bool value = true;
 ```
 
-# variable declaration is not in block head
+# variable declaration may not be gathered in block head
 
 From C99, Declaration statement can mixed another type of statements.
 
