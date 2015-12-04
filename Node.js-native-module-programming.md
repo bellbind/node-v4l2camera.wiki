@@ -134,6 +134,6 @@ See the annotated native module examples for node-4 and nan-2:
 
 - https://gist.github.com/bellbind/cc915d252eeb77a3e03e
 - https://gist.github.com/bellbind/a68620383e0180b3afc6
-- https://gist.github.com/bellbind/a68620383e0180b3afc6
+- https://gist.github.com/bellbind/b69c3aa266cffe43940c
 
 
